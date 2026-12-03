@@ -1,9 +1,9 @@
 // Deploys QpcSettlement on Elysium. Dry run unless --yes.   node _dev/deploy-settlement.mjs [--yes]
-// Keys are read from a local file outside the repo (QPC_KEYS, default C:/Users/efrai/qpc-keys.txt) and never printed.
+// Keys are read from a local file outside the repo (path in QPC_KEYS) and never printed.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url), { ethers } = require('../../kore/node_modules/ethers');
-const KEYS = Object.fromEntries(readFileSync(process.env.QPC_KEYS || 'C:/Users/efrai/qpc-keys.txt', 'utf8').split(/\r?\n/).filter((l) => /^\w+=/.test(l)).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]));
+const KEYS = Object.fromEntries(readFileSync(process.env.QPC_KEYS, 'utf8').split(/\r?\n/).filter((l) => /^\w+=/.test(l)).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]));
 const RPC = process.env.ELYSIUM_RPC || 'https://rpc.elysium.kinetiq.xyz', GENESIS = ethers.keccak256(ethers.toUtf8Bytes('qpc-l3-1')), go = process.argv.includes('--yes');
 const art = JSON.parse(readFileSync(new URL('../contracts/out/QpcSettlement.sol/QpcSettlement.json', import.meta.url), 'utf8'));
 const p = new ethers.JsonRpcProvider(RPC, 99901, { staticNetwork: true }), w = new ethers.Wallet(KEYS.DEPLOYER_KEY, p), seq = KEYS.SEQUENCER_ADDRESS;
