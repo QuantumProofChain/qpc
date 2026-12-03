@@ -70,7 +70,7 @@ const acct = (a) => S.accounts[a] || (S.accounts[a] = { bal: 0, nonce: 0, pub: n
 let mempool = [];
 // settlement to Elysium: batches of blocks sealed here, posted by settle.js when a contract and sequencer key are configured
 const settle = require('./settle').createSettlement(S, { batchBlocks: process.env.BATCH_BLOCKS, rpc: process.env.ELYSIUM_RPC || 'https://rpc.elysium.kinetiq.xyz', chainId: process.env.ELYSIUM_CHAIN_ID || 99901,
-  explorer: process.env.ELYSIUM_EXPLORER || 'https://elysium.kinetiq.xyz/explorer', contract: process.env.SETTLEMENT_ADDR, key: process.env.SETTLE_KEY, dirty: () => { dirty = true; } });
+  explorer: process.env.ELYSIUM_EXPLORER || 'https://elysium.kinetiq.xyz/explorer', contract: process.env.SETTLEMENT_ADDR || '0xfE6010ebD5282835F9d860Cc2913A9D7b46F6ad3', key: process.env.SETTLE_KEY, dirty: () => { dirty = true; } });
 
 // ---------- transactions ----------
 // tx = { from, to, amount, nonce, fee, pub, sig } ; signed message = canon({from,to,amount,nonce,fee,chain})
